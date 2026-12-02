@@ -803,3 +803,117 @@ questions.push({
     answer: "Komunikační složitost se používá při vyhodnocení složitosti distribuovaných/paralelních algoritmů.<br>"+
             "Udává, kolikrát si musí jednotlivé výpočetní jednotky vyměnit informace, než dojde ke konci algoritmu/výpočtu."
 });
+
+questions.push({
+    question: "Co jsou to <i>výstupní proměnné</i> konstruktivního optimalizačního kombinatorického problému? Jak (příp. kdy) se tyto výstupní proměnné liší od konfiguračních?",
+    answer: "<ul><li>Výstupní proměnné dávají řešení problému, na který se ptáme. U optimalizačních problémů jde o optimální řešení - tedy nejlepší (dle optimalizačního kritéria) ze všech přípustných řešení.</li>" +
+    "<li>U konstruktivních problémů bývají shodné s konfiguračními proměnnými (např. permutace měst u obchodního cestujícího), u rozhodovacích problémů je výstupní proměnnou ano/ne, u enumeračních číslo apod.</li></ul>",
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>"
+});
+
+questions.push({
+    question: "Zformulujte nějakou NPC rozhodovací verzi problému nalezení maximální kliky v grafu za předpokladu, že jeho konstruktivní optimalizační verze je NPH a patří do NPO.<br>" +
+    "Formulace konstruktivní optimalizační verze: <i>Nalezněte co největší úplný podgraf.</i>",
+    answer: "Existuje v grafu klika s alespoň \"k\" vrcholy?<br>Kde \"k\" je vstupní proměnná.",
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>"
+});
+
+questions.push({
+    question: "Platí následující tvrzení (za předpokladu, že platí $NP \\neq P$)?",
+    answers: {
+        1: "$\\Sigma_2^P \\subset PSPACE$"
+    },
+    note: "Celá polynomiální hierarchie leží v PSPACE. Znak $\\subset$ se zde chápe jako podmnožina, ostrost inkluze není dokázána.<br>Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 1}
+});
+
+questions.push({
+    question: "Platí následující tvrzení (za předpokladu, že platí $NP \\neq P$)?",
+    answers: {
+        1: "Všechny NP problémy jsou řešitelné v polynomiálním čase nedeterministickým Turingovým strojem."
+    },
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 1}
+});
+
+questions.push({
+    question: "Pro všechny problémy ve třídě co-NP platí (za předpokladu, že platí $NP \\neq P$):",
+    answers: {
+        1: "Nejsou řešitelné v polynomiálním čase (det. Turingovým strojem).",
+        2: "Certifikát ANO-instancí lze ověřit v polynomiálním čase (det. Turingovým strojem).",
+        3: "Omezující podmínky lze ověřit v polynomiálním čase (det. Turingovým strojem)."
+    },
+    note: "$P \\subset co-NP$, takže některé problémy v co-NP řešitelné v polynomiálním čase jsou. Certifikát ANO-instancí nelze v polynomiálním čase ověřit u všech, např. u co-NP úplných problémů (pokud $NP \\neq co-NP$).<br>Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 0, 2: 0, 3: 1}
+});
+
+questions.push({
+    question: "Je dána rozhodovací verze problému obchodního cestujícího:<br>" +
+    "<i>„Lze nalézt uzavřenou túru procházející všemi městy právě jednou, délky ≤ k?“</i><br>" +
+    "a) Navrhněte konfigurační proměnné pro tento problém.<br>" +
+    "b) Jaká jsou omezení (<i>constraints</i>) pro tento problém?<br>" +
+    "c) Dokažte nebo vyvraťte, že tento problém patří do třídy NP.",
+    answer: "<p>a) Konfigurační proměnnou je ta samotná túra - tedy permutace měst, které tvoří Hamiltonovu kružnici. Uložme např. jako vektor (c_1,...,c_n)</p>" +
+    "<p>b) Túra musí být permutace všech měst, kde je každé právě jednou. Zároveň součet vše délek cest mezi městy musí být &lt;= k.</p>" +
+    "<p>c) Máme vstupní proměnné množinu měst C={c_1,...,c_n}, délky cest d(c_i,c_j) pro každou dvojici z C, hodnotu \"k\". Aby problém patřil do NP, musíme být schopni ověřit ANO-certifikát v polynomiálním čase:</p>" +
+    "<ol><li>Ověření, že se jedná o platnou instanci problému (že se jedná o permutaci měst, kde je každé právě jednou): projdu vektor (c_1,...,c_n) a zapíšu si ke každému městu z C počet nálezů - O(n).</li>" +
+    "<li>Ověření omezení: permutace stejně jako 1. (O(n)), pro délku provedu n+1 součtů délek všech dvojic (jak jdou města za sebou + zpátky od posledního k prvnímu) - O(n+1)</li>" +
+    "<li>Vše výše je O(n) =&gt; ověření certifikátu je O(n) =&gt; problém patří do NP.</li></ol>",
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>"
+});
+
+questions.push({
+    question: "Pomocí polynomiální Turingovy (Cookovy) redukce je možné:",
+    answers: {
+        1: "Převést každou instanci libovolného NPO problému na instanci nějakého NPC problému v polynomiálním čase."
+    },
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 1}
+});
+
+questions.push({
+    question: "Pomocí polynomiální Turingovy (Cookovy) redukce je možné:",
+    answers: {
+        1: "Převést každou instanci libovolného NPH problému na instanci nějakého NPC problému."
+    },
+    note: "NPH obsahuje i problémy těžší než celá třída NP (např. nerozhodnutelný problém zastavení), ty na NPC problém převést nelze.<br>Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 0}
+});
+
+questions.push({
+    question: "Navrhněte souvislý symetrický stavový prostor pro problém obdélníkového pokrytí binární matice. Co jsou zde stavy? Navrhněte konfigurační proměnné. Navrhněte operátory pro tento stavový prostor.<br>" +
+    "Formulace problému: <i>„Dána binární matice M. Nalezněte pokrytí všech ‘1’ pomocí množiny obdélníků. Obdélník je definován jako kartézský součin podmnožiny řádků a podmnožiny sloupců. ‘1’ je pokryta obdélníkem, pokud je v něm obsažena. Obdélník nesmí obsahovat žádné ‘0’. Minimalizujte počet obdélníků v pokrytí.“</i>",
+    image: "assets/assessment/priklad-obdelnikove-pokryti.png",
+    answer: "<p>Stavový prostor si můžeme představit jako graf V=(S,E), kde S (vrcholy) je množina stavů a E (hrany) množina akcí.</p>" +
+    "<ul><li>Stav je nějaká konkrétní konfigurace - např. množina obdélníků</li>" +
+    "<li>Akce je aplikace operátoru na stav taková, že mění stav, tedy q(s) != s</li></ul>" +
+    "<p>Operátory zaveďme qR+(s) na přidání obdélníku R, a inverzní operátor qR-(s) na odebrání obdélníku R. Tím je zajištěna symetričnost.</p>",
+    note: "Zadání obsahuje chybu: tabulka uvádí $R_5 = \\{0, 1\\} \\times \\{y_0, y_1\\}$, ale buňka v řádku 0 a sloupci $y_1$ je 0. Správně má být $R_5 = \\{0, 1\\} \\times \\{y_0\\}$.<br>Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>"
+});
+
+questions.push({
+    question: "Platí následující tvrzení?",
+    answers: {
+        1: "SMT a SAT mají stejnou vyjadřovací sílu."
+    },
+    note: "SMT rozšiřuje SAT o teorie (např. aritmetiku nebo pole).<br>Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 0}
+});
+
+questions.push({
+    question: "Platí následující tvrzení?",
+    answers: {
+        1: "Pomocí Tseitinovy transformace lze převést obecnou booleovskou formuli do CNF."
+    },
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 1}
+});
+
+questions.push({
+    question: "Platí následující tvrzení?",
+    answers: {
+        1: "Konstrukce Big-M obvykle využívá binární proměnné."
+    },
+    note: "Zdroj: <a href='https://fit-wiki.cz/_media/%C5%A1kola/p%C5%99edm%C4%9Bty/mi-paa/ani-kop_test_2026-11-13_borecky.pdf' target='_blank' rel='noopener noreferrer' class='underline'>Test 13. 11. 2026</a>",
+    correct: {1: 1}
+});
